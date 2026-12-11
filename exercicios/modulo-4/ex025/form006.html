@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Exemplo de formulário</h1>
+    <form action="arquivo.php" method="post">
+        <fieldset>
+            <legend>Escolha a sua cor</legend>
+            <div>
+                <label for="icor">Cor:</label>
+                <input type="color" name="cor" id="icor">
+            </div>
+
+            <div>
+                <label for="ifoto">Escolha um arquivo</label>
+                <input type="file" name="foto" id="ifoto">
+            </div>
+
+            <div>
+                <input type="submit" value="Enviar">
+                <input type="reset" value="Limpar">
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>
