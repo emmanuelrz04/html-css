@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>Exemplo de formulários</h1>
-    <form action="arquivo.php" method="post">
+    <form action="arquivo.php" method="post" autocomplete="on">
         <div>
             <label for="iest">Estado</label>
             <select name="estado" id="iest">
@@ -27,6 +27,19 @@
                 </optgroup>
             </select>
         </div>
+
+
+        <!--ESTA FUNCIONALIDADE ATUALMENTE SÓ FUNCIONA NO FIREFOX. O CHROME E O BRAVE NÃO FUNCIONAM-->
+        <div>
+            <label for="iprof">Profissão</label>
+            <input type="text" name="prof" id="iprof" list="lstprof">
+            <datalist id="lstprof">
+                <option value="ADM">Administrador</option>
+                <option value="CONT">Contabilista</option>
+                <option value="DEV">Desenvolvedor</option>
+            </datalist>
+        </div>
+
         <div>
             <input type="submit" value="Enviar">
             <input type="reset" value="Limpar">
