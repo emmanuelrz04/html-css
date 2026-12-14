@@ -37,6 +37,8 @@ main h1{
     font-family: var(--letra-destaque);
 }
 
+
+/*PARTE DO TEXTO
 article > i{
     font-family: var(--letra-normal);
 }
@@ -49,4 +51,36 @@ article > p{
     text-align: justify;
     font-size: 0.9em;
     font-family: var(--letra-normal);
+}
+
+
+/*PARTE DA TABELA*/
+.nutricao{
+    padding: 20px;
+}
+
+.nutricao h2 {
+    color: #854632; 
+    font-family: 'Young Serif', serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.nutricao p {
+    color: #5f574e;
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.nutricao table {
+    width: 100%;
+    border-collapse: collapse; /* Junta as bordas */
+}
+
+.nutricao td {
+    padding: 12px 0 12px 30px; /* 30px na esquerda para o texto não colar na borda */
+    border-bottom: 1px solid #e0e0e0; /* Linha cinza fina embaixo */
+    color: #5f574e;
+    font-size: 16px;
 }
