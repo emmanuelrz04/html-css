@@ -38,7 +38,7 @@ main h1{
 }
 
 
-/*PARTE DO TEXTO
+/*PARTE DO TEXTO*/
 article > i{
     font-family: var(--letra-normal);
 }
