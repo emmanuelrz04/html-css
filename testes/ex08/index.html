@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplos Práticos de Flexbox</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        .exemplo {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .exemplo h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #e74c3c;
+        }
+
+        .exemplo p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        /* ==========================================
+           EXEMPLO 1: BARRA LATERAL FIXA + CONTEÚDO FLEXÍVEL
+           ========================================== */
+        .layout-sistema {
+            display: flex;
+            height: 200px;
+            border: 2px dashed #3498db;
+            background: #ecf0f1;
+        }
+
+        .barra-lateral {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            /* grow: 0 (não cresce), shrink: 0 (não encolhe), basis: 200px (tamanho fixo) */
+            flex: 0 0 200px; 
+        }
+
+        .conteudo-principal {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            /* grow: 1 (cresce), shrink: 1 (encolhe), basis: 0 */
+            flex: 1; 
+        }
+
+        /* ==========================================
+           EXEMPLO 2: CARDS DE PRODUTO RESPONSIVOS
+           ========================================== */
+        .galeria-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 2px dashed #e67e22;
+            padding: 15px;
+            background: #ecf0f1;
+        }
+
+        .card-produto {
+            background: #e67e22;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            /* grow: 1, shrink: 1, basis: 200px */
+            flex: 1 1 200px; 
+        }
+
+        /* ==========================================
+           EXEMPLO 3: BOTÃO QUE NUNCA ENCOLHE
+           ========================================== */
+        .barra-navegacao {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 2px dashed #9b59b6;
+            padding: 15px;
+            background: #ecf0f1;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: #9b59b6;
+        }
+
+        .links-menu {
+            /* grow: 1 para ocupar o espaço central */
+            flex: 1; 
+            display: flex;
+            gap: 10px;
+        }
+
+        .links-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .botao-login {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            /* grow: 0 (não cresce), shrink: 0 (NUNCA encolhe), basis: 120px */
+            flex: 0 0 120px; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Flexbox na Prática: Grow, Shrink e Basis</h1>
+
+    <!-- Exemplo 1 -->
+    <div class="exemplo">
+        <h2>1. Layout de Sistema (Barra Lateral Fixa + Conteúdo)</h2>
+        <p>A barra azul tem <strong>flex: 0 0 200px</strong> (não cresce, não encolhe, tamanho fixo de 200px). O conteúdo verde tem <strong>flex: 1</strong> (cresce para ocupar todo o resto da tela).</p>
+        
+        <div class="layout-sistema">
+            <div class="barra-lateral">
+                <strong>Menu Lateral</strong><br>
+                <small>flex: 0 0 200px</small>
+            </div>
+            <div class="conteudo-principal">
+                <strong>Conteúdo Principal</strong><br>
+                <small>flex: 1 (cresce para ocupar o espaço que sobrou)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exemplo 2 -->
+    <div class="exemplo">
+        <h2>2. Galeria de Cards Responsiva</h2>
+        <p>Cada card laranja tem <strong>flex: 1 1 200px</strong>. Isso significa: ele começa com 200px, mas pode crescer e encolher igualmente para caber na tela. Diminua a janela do navegador para ver eles quebrando linha (por causa do flex-wrap).</p>
+        
+        <div class="galeria-cards">
+            <div class="card-produto">Produto 1<br><small>flex: 1 1 200px</small></div>
+            <div class="card-produto">Produto 2<br><small>flex: 1 1 200px</small></div>
+            <div class="card-produto">Produto 3<br><small>flex: 1 1 200px</small></div>
+            <div class="card-produto">Produto 4<br><small>flex: 1 1 200px</small></div>
+        </div>
+    </div>
+
+    <!-- Exemplo 3 -->
+    <div class="exemplo">
+        <h2>3. Menu de Navegação com Botão Protegido</h2>
+        <p>O botão roxo tem <strong>flex: 0 0 120px</strong> (ele nunca encolhe, mesmo que a tela fique minúscula). Os links do meio têm <strong>flex: 1</strong> para ocupar o espaço central.</p>
+        
+        <div class="barra-navegacao">
+            <div class="logo">MeuSite</div>
+            
+            <div class="links-menu">
+                <a href="#">Home</a>
+                <a href="#">Sobre</a>
+                <a href="#">Contato</a>
+            </div>
+
+            <button class="botao-login">Login</button>
+        </div>
+    </div>
+
+</body>
+</html>

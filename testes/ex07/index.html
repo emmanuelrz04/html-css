@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Galeria simples</title>
+    <style>
+        *{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /*SESSÃO 1*/
+
+        #secao-galeria-cards{
+            background-color: rgb(194, 205, 209);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .galeria-cards{
+            display: flex;
+            flex-flow: row wrap;
+            flex-basis: 200px;
+            gap: 20px;
+        }
+
+        .card-item{
+            background: #e67e22;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            flex-basis: 200px;
+            flex-grow: 1;
+            flex-shrink: 1; 
+        }
+
+        /*SESSÃO 2*/
+
+        .menu-lateral{
+            display: flex;
+            flex-flow: row wrap;
+            flex-basis: 200px;
+        }
+
+        .opcao-fixa{
+            background-color: #e67e22;
+            height: 40px;
+            padding: 40px;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SESSÃO 1: Galeria de cards responsiva -->
+    <section id="secao-galeria-cards">
+        <h1>Galeria de cards responsiva</h1>
+        <strong>
+            <p>Sessão 1</p>
+        </strong>
+        <p>Cada card tem grow 1, shrink 1 e basis 200px.</p>
+        <div class="galeria-cards">
+            <div class="card-item">Card-item</div>
+            <div class="card-item">Card-item</div>
+            <div class="card-item">Card-item</div>
+            <div class="card-item">Card-item</div>
+        </div>
+    </section>
+
+    <!-- SESSÃO 2: Menu lateral onde só a parte esquerda se move -->
+    <section id="secao-menu-lateral">
+        <h1>Menu lateral</h2>
+        <div class="menu-lateral">
+            <div class="opcao-fixa">opção-fixa</div>
+            <div class="opcao-flexivel">Opção flexível</div>
+        </div>
+    </section>
+
+    <!-- SESSÃO 3: Galeria de imagens -->
+    <section id="secao-galeria-imagens">
+        <h1>Galeria de imagens</h2>
+        <div id="galeria-imagens">
+            <div class="imagem-item">Imagem-item</div>
+            <div class="imagem-item">Imagem-item</div>
+            <div class="imagem-item">Imagem-item</div>
+            <div class="imagem-item">Imagem-item</div>
+        </div>
+    </section>
+
+</body>
+</html>
