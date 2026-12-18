@@ -2,132 +2,44 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>align-items vs align-content - Exemplo prático</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Align-content</title>
     <style>
-        * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
-
-        body { padding: 30px; background: #f5f7fa; color: #333; }
-
-        h1 { text-align: center; margin-bottom: 40px; }
-
-        /* =========================
-           align-items na vida real:
-           Linha de produto (ícone + texto)
-           Só tem UMA linha de itens.
-           ========================= */
-        .linha-produto {
+        .container{
+            height: 400px;
+            background-color: lightblue;
             display: flex;
-            /* alinha ícone e texto no centro vertical da linha */
-            align-items: center;  
-            gap: 12px;
-            padding: 16px;
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            max-width: 300px;
-            margin: 0 auto 20px;
-        }
-
-        .icone {
-            width: 48px;
-            height: 48px;
-            background: #007bff;
-            border-radius: 50%;
-        }
-
-        .descricao { flex: 1; }
-
-        .descricao strong { display: block; font-size: 16px; }
-        .descricao span { font-size: 14px; color: #666; }
-
-        /* =========================
-           align-content na vida real:
-           Galeria de cards com MÚLTIPLAS linhas.
-           Só faz sentido quando o container
-           tem mais de uma linha (flex-wrap)
-           e sobra espaço no eixo transversal.
-           ========================= */
-        .galeria {
-            display: flex;
-            flex-wrap: wrap;      /* permite quebrar em várias linhas */
-            gap: 20px;
-            padding: 20px;
-            background: #fff;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            max-width: 600px;
-            margin: 0 auto;
-            height: 400px;        /* altura fixa para sobrar espaço vertical */
-            /* alinha as LINHAS inteiras no centro vertical da galeria */
+            flex-flow: row wrap;
             align-content: center;
+
         }
 
-        .card {
-            width: 140px;
-            height: 140px;
-            background: #e2e8f0;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;  /* alinha o conteúdo dentro de cada card */
-            justify-content: center;
-            gap: 6px;
-            font-size: 12px;
-            color: #475569;
-        }
-
-        .card .thumb {
-            width: 60px;
-            height: 60px;
-            background: #94a3b8;
-            border-radius: 6px;
-        }
-
-        .legenda {
+        .item{
+            padding: 40px;
+            border: 1px solid black; 
+            background-color: orangered;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
             text-align: center;
-            font-size: 13px;
-            color: #666;
-            margin-top: 8px;
         }
     </style>
 </head>
 <body>
-
-    <h1>align-items vs align-content na prática</h1>
-
-    <!-- align-items: uma única linha (produto) -->
-    <section>
-        <h2>align-items: linha de produto (ícone + texto)</h2>
-        <div class="linha-produto">
-            <div class="icone"></div>
-            <div class="descricao">
-                <strong>Fone de ouvido</strong>
-                <span>R$ 199,00 • Frete grátis</span>
-            </div>
-        </div>
-        <div class="legenda">
-            align-items: center centraliza o ícone e o texto
-            verticalmente dentro da ÚNICA linha do container.
-        </div>
-    </section>
-
-    <!-- align-content: múltiplas linhas (galeria) -->
-    <section>
-        <h2>align-content: galeria com várias linhas</h2>
-        <div class="galeria">
-            <div class="card"><div class="thumb"></div><span>Card 1</span></div>
-            <div class="card"><div class="thumb"></div><span>Card 2</span></div>
-            <div class="card"><div class="thumb"></div><span>Card 3</span></div>
-            <div class="card"><div class="thumb"></div><span>Card 4</span></div>
-            <div class="card"><div class="thumb"></div><span>Card 5</span></div>
-            <div class="card"><div class="thumb"></div><span>Card 6</span></div>
-        </div>
-        <div class="legenda">
-            align-content: center centraliza as LINHAS inteiras
-            dentro do container quando há mais de uma linha
-            (flex-wrap: wrap) e sobra espaço vertical.
-        </div>
-    </section>
-
+    <main>
+        <section class="container">
+            <div class="item">Item 1</div>
+            <div class="item">Item 2</div>
+            <div class="item">Item 3</div>
+            <div class="item">Item 4</div>
+            <div class="item">Item 5</div>
+            <div class="item">Item 6</div>
+            <div class="item">Item 7</div>
+            <div class="item">Item 8</div>
+            <div class="item">Item 9</div>
+            <div class="item">Item 10</div>
+            <div class="item">Item 11</div>
+            <div class="item">Item 12</div>
+        </section>
+    </main>
 </body>
 </html>
