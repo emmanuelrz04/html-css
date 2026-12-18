@@ -58,6 +58,10 @@ article p{
     background-position: left center;
 }
 
+.img2{
+    background-position: top center;
+}
+
 .img1,
 .img2,
 .img3,
@@ -72,6 +76,7 @@ article p{
     background-size: cover;
     background-position: center center;
     display: block;
+    background-attachment: fixed;
 }
 
 .img1{ background-image: url(../imagens/anne-frank.webp); }
