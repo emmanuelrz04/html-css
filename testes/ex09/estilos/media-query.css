@@ -1,2 +1,110 @@
 @charset "UTF-8";
 
+/*
+Tipical device breakpoints
+pequenas telas: até 600px
+para celular: de 600px até 768px
+para tablet: de 768px até 992px
+para desktop de 992px até 1200px
+para tv: acima de 1200px
+*/
+
+/* TABLET: 768px até 992px */
+@media screen and (min-width: 768px) and (max-width: 992px) {
+    article {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    article h1 {
+        width: 100%;
+        text-align: center;
+    }
+
+    article .img1,
+    article .img2,
+    article .img3,
+    article .img4,
+    article .img5 {
+        width: 40%;
+        height: 250px;
+        margin: 0;
+    }
+
+    article p {
+        width: 55%;
+        text-align: justify;
+        margin: 0;
+        font-size: 1.2em;
+    }
+}
+
+/* DESKTOP: 992px até 1200px */
+@media screen and (min-width: 992px) and (max-width: 1200px) {
+    article {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    article h1 {
+        width: 100%;
+        text-align: center;
+    }
+
+    article .img1,
+    article .img2,
+    article .img3,
+    article .img4,
+    article .img5 {
+        width: 35%;
+        height: 350px;
+        margin: 0;
+    }
+
+    article p {
+        width: 60%;
+        text-align: justify;
+        margin: 0;
+        font-size: 1.4em;
+    }
+}
+
+/* TV: acima de 1200px */
+@media screen and (min-width: 1200px) {
+    article {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 60px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    article h1 {
+        width: 100%;
+        text-align: center;
+    }
+
+    article .img1,
+    article .img2,
+    article .img3,
+    article .img4,
+    article .img5 {
+        width: 30%;
+        height: 400px;
+        margin: 0;
+        background-attachment: fixed;
+    }
+
+    article p {
+        width: 65%;
+        text-align: justify;
+        margin: 0;
+        font-size: 1.6em;
+    }
+}
