@@ -54,6 +54,10 @@ article p{
     font-weight: bold;
 }
 
+.img1{
+    background-position: left center;
+}
+
 .img1,
 .img2,
 .img3,
@@ -63,7 +67,7 @@ article p{
     width: 100%;
     max-width: 400px;
     height: 250px;
-    margin: 20px auto;
+    margin: 10px auto;
     box-shadow: 2px 2px 5px black;
     background-size: cover;
     background-position: center center;

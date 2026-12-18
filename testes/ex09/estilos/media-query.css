@@ -32,6 +32,7 @@ para tv: acima de 1200px
         width: 40%;
         height: 250px;
         margin: 0;
+        background-attachment: fixed; /* efeito paralax */
     }
 
     article p {
