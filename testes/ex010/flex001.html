@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alinhamento com flex-box</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login{
+            background-color: lightgray;
+            width: 276px;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <main class="login">
+        <h1>Tela de login</h1>
+        <form action="post">
+            <div>
+                <label for="iusuario">Usuário:</label>
+                <input type="text" name="usuario" id="iusuario" placeholder="Digite seu nome de usuário:" required>
+            </div>
+            <div>
+                <label for="isenha">Senha:</label>
+                <input type="password" name="senha" id="isenha" placeholder="Digite a sua senha:" required>
+            </div>
+            <div>
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpar</button>
+            </div>
+        </form>
+    </main>>
+</body>
+</html>
