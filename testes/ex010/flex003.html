@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Align-self barra de navegação</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html,body{
+            background-color: lightgreen;
+        }
+
+        header{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100vw;
+            background-color: rgb(43, 80, 201);
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            font-weight: bold;
+            padding: 10px;
+            flex-flow: wrap;
+            align-content: center;
+        }
+
+        .menu > a{
+            text-decoration: none;
+            color: white;
+            padding: 5px;
+            background-color: blue;
+            border-radius: 10px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .menu > a:hover{
+            background-color: rgb(141, 141, 216);
+        }
+
+        .alerta{
+            text-decoration: none;
+            color: white;
+            padding: 5px;
+            background-color: blue;
+            border-radius: 10px;
+            margin: 5px;
+            font-weight: bold;
+            align-self: flex-start;
+        }
+
+        .alerta:hover{
+            background-color: rgb(141, 141, 216);
+        }
+
+        article{
+            width: 500px;
+            background-color: white;
+            margin: auto;
+            padding: 40px;
+            text-align: justify;
+        }
+        
+        article h1{
+            text-align: center;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Exemplo de site</h1>
+        <menu class="menu">
+            <a href="#">Inicio</a>
+            <a href="#">Sobre nos</a>
+            <a href="#">Saiba mais</a>
+        </menu>
+
+        <a href="#" class="alerta">Alerta</a>
+    </header>
+    <main>
+        <article>
+            <h1>Título 1:</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita aspernatur doloremque ad nihil repellat ea incidunt facilis corporis totam quos eius exercitationem nisi, quis quasi facere ex delectus deserunt iste! Lorem ipsum dolor sit amet, consectetur adipisicing elit. Velit ipsum error maiores aperiam cum autem iste perferendis sequi aliquid dicta debitis, sed asperiores temporibus laboriosam possimus ea! Libero, assumenda veritatis? Lorem, ipsum dolor sit amet consectetur adipisicing elit. Est, labore temporibus, in provident, asperiores hic corporis modi natus fugit totam assumenda. Voluptate officia labore dicta quod neque consequuntur nesciunt voluptates? Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam nemo deserunt minima velit ipsam enim illo similique, sint molestias autem ipsa. Earum in consequatur dolore nulla non pariatur voluptatem aliquam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet aliquam aut eligendi dolorum provident voluptatibus, labore necessitatibus! Eveniet fugit quod vitae ipsum, architecto rerum totam delectus, error necessitatibus, adipisci quidem. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum provident voluptas atque sit cumque alias, magnam ipsum. Mollitia, quia beatae animi necessitatibus recusandae, officia sit consequatur quis nisi, non numquam!</p>
+        </article>
+    </main>
+</body>
+</html>
