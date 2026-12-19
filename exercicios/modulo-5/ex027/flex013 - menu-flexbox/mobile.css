@@ -1,0 +1,39 @@
+@charset "UTF-8";
+
+header{
+    flex-flow: column nowrap;
+}
+
+header h1{
+    flex-basis: 50px;
+}
+
+header > nav{
+    flex-flow: column nowrap;
+}
+
+header > nav > a{
+    width: 90vw;
+}
+
+/* no mobile o menu começa escondido; a classe .mostrar o exibe */
+header > nav{
+    display: none;
+}
+
+header > nav.mostrar{
+    display: flex;
+}
+
+main{
+    width: 100vw;
+    text-align: justify;
+}
+
+i#burguer{
+    display: block;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+}
