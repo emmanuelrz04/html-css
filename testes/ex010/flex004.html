@@ -13,19 +13,33 @@
         .opcao-fixa{
             padding: 40px;
             background-color: orangered;
+            flex-grow: 0;
+            flex-shrink: 0;
         }
 
         .opcao-flexivel{
             flex-basis: 500px;
             background-color: lightblue;
+            flex-grow: 1;
+            flex-shrink: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
     </style>
 </head>
 <body>
-    
+    <h1>Menu responsivo</h1>
     <div class="container">
         <div class="opcao-fixa">Opção fixa</div>
         <div class="opcao-flexivel">Opção flexível</div>
     </div>
+
+    <br>
+
+    <form action="arquvo.php" method="post">
+        <input type="number" name="name" id="iname">
+        <button>Enviar</button>
+    </form>
 </body>
 </html>
