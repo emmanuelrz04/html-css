@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Velha - Simples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* Tabuleiro 3x3 com CSS Grid */
+        .tabuleiro {
+            display: grid;
+            grid-template-columns: repeat(3, 120px);
+            grid-template-rows: repeat(3, 120px);
+            gap: 5px;
+            background: #333;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .celula {
+            width: 120px;
+            height: 120px;
+            background: #fff;
+            border-radius: 4px;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .celula:hover {
+            background: #e0e0e0;
+        }
+
+        .celula.x {
+            color: #e74c3c;
+        }
+
+        .celula.o {
+            color: #3498db;
+        }
+
+        .status {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Jogo da Velha</h1>
+
+    <div class="tabuleiro">
+        <div class="celula">X</div>
+        <div class="celula">O</div>
+        <div class="celula">X</div>
+        <div class="celula">O</div>
+        <div class="celula">X</div>
+        <div class="celula">O</div>
+        <div class="celila">X</div>
+        <div class="celula">O</div>
+        <div class="celula">X</div>
+    </div>
+
+    <div class="status">Jogo da velha simples com CSS Grid</div>
+
+    <button>Reiniciar</button>
+
+</body>
+</html>
