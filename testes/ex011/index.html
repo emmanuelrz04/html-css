@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentário | História e Cultura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+
+        /* =========================================
+           GRID PRINCIPAL - Layout do documentário
+           ========================================= */
+        .container {
+            display: grid;
+            /* Define as áreas do grid com nomes */
+            grid-template-areas:
+                "header header header"
+                "hero hero hero"
+                "sidebar conteudo conteudo"
+                "footer footer footer";
+            /* 3 colunas: sidebar fixa, conteúdo flexível */
+            grid-template-columns: 300px 1fr 300px;
+            grid-template-rows: auto 400px 1fr auto;
+            min-height: 100vh;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* =========================================
+           HEADER
+           ========================================= */
+        header {
+            grid-area: header;
+            background: #2c3e50;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px 8px 0 0;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* =========================================
+           HERO / DESTAQUE
+           ========================================= */
+        .hero {
+            grid-area: hero;
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: #fff;
+            padding: 40px;
+            border-radius: 0 0 8px 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-conteudo h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-conteudo p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .imagem-destaque {
+            background: #ecf0f1;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: #7f8c8d;
+        }
+
+        .btn-assistir {
+            background: #e74c3c;
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-assistir:hover {
+            background: #c0392b;
+        }
+
+        /* =========================================
+           SIDEBAR ESQUERDA
+           ========================================= */
+        .sidebar {
+            grid-area: sidebar;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .categoria {
+            margin-bottom: 20px;
+        }
+
+        .categoria h4 {
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+
+        .categoria ul {
+            list-style: none;
+        }
+
+        .categoria li {
+            margin-bottom: 8px;
+        }
+
+        .categoria a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .categoria a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           CONTEÚDO PRINCIPAL
+           ========================================= */
+        .conteudo {
+            grid-area: conteudo;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card-documentario {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card-documentario:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-imagem {
+            height: 180px;
+            background: #ecf0f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-info h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .card-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .card-info span {
+            display: inline-block;
+            background: #3498db;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            grid-area: footer;
+            background: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           RESPONSIVIDADE - Grid se adapta
+           ========================================= */
+
+        /* Tablet: empilha sidebar e conteúdo */
+        @media screen and (max-width: 992px) {
+            .container {
+                grid-template-areas:
+                    "header header header"
+                    "hero hero hero"
+                    "sidebar sidebar sidebar"
+                    "conteudo conteudo conteudo"
+                    "footer footer footer";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 350px auto 1fr auto;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 30px 20px;
+            }
+
+            .hero-conteudo h2 {
+                font-size: 2rem;
+            }
+
+            .sidebar {
+                order: 2;
+            }
+        }
+
+        /* Mobile: tudo em coluna única */
+        @media screen and (max-width: 600px) {
+            .container {
+                padding: 10px;
+                gap: 10px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .hero {
+                padding: 20px 15px;
+                gap: 20px;
+            }
+
+            .hero-conteudo h2 {
+                font-size: 1.5rem;
+            }
+
+            .imagem-destaque {
+                height: 200px;
+            }
+
+            .conteudo {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .card-documentario {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <h1>DOCUMENTÁRIO</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Categorias</a></li>
+                    <li><a href="#">Episódios</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- HERO / DESTAQUE -->
+        <section class="hero">
+            <div class="hero-conteudo">
+                <h2>Histórias que marcam época</h2>
+                <p>Explore os principais momentos da história humana através de documentários exclusivos, com depoimentos, imagens de arquivo e narrativas envolventes.</p>
+                <a href="#" class="btn-assistir">Assistir agora</a>
+            </div>
+            <div class="imagem-destaque">
+                [Imagem em destaque do documentário]
+            </div>
+        </section>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h3>Categorias</h3>
+
+            <div class="categoria">
+                <h4>História Antiga</h4>
+                <ul>
+                    <li><a href="#">Egito Antigo</a></li>
+                    <li><a href="#">Império Romano</a></li>
+                    <li><a href="#">Grécia Clássica</a></li>
+                </ul>
+            </div>
+
+            <div class="categoria">
+                <h4>Guerra e Paz</h4>
+                <ul>
+                    <li><a href="#">Segunda Guerra</a></li>
+                    <li><a href="#">Guerra Fria</a></li>
+                    <li><a href="#">Revoluções</a></li>
+                </ul>
+            </div>
+
+            <div class="categoria">
+                <h4>Cultura e Arte</h4>
+                <ul>
+                    <li><a href="#">Renascimento</a></li>
+                    <li><a href="#">Barroco</a></li>
+                    <li><a href="#">Arte Moderna</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo">
+
+            <article class="card-documentario">
+                <div class="card-imagem">[Episódio 1]</div>
+                <div class="card-info">
+                    <h3>O Império Romano</h3>
+                    <p>Do ascenso à queda, entenda como Roma moldou a civilização ocidental.</p>
+                    <span>História Antiga</span>
+                </div>
+            </article>
+
+            <article class="card-documentario">
+                <div class="card-imagem">[Episódio 2]</div>
+                <div class="card-info">
+                    <h3>A Segunda Guerra Mundial</h3>
+                    <p>Conflito global que redefiniu fronteiras e alterou o curso da história.</p>
+                    <span>Guerra e Paz</span>
+                </div>
+            </article>
+
+            <article class="card-documentario">
+                <div class="card-imagem">[Episódio 3]</div>
+                <div class="card-info">
+                    <h3>O Renascimento Italiano</h3>
+                    <p>Arte, ciência e pensamento que nasceram na Itália do século XIV.</p>
+                    <span>Cultura e Arte</span>
+                </div>
+            </article>
+
+            <article class="card-documentario">
+                <div class="card-imagem">[Episódio 4]</div>
+                <div class="card-info">
+                    <h3>Egito Antigo e os Faraós</h3>
+                    <p>Pirâmides, mumias e os mistérios do Nilo revelados.</p>
+                    <span>História Antiga</span>
+                </div>
+            </article>
+
+            <article class="card-documentario">
+                <div class="card-imagem">[Episódio 5]</div>
+                <div class="card-info">
+                    <h3>Guerra Fria</h3>
+                    <p>Estados Unidos x União Soviética: a tensão que marcou o século XX.</p>
+                    <span>Guerra e Paz</span>
+                </div>
+            </article>
+
+            <article class="card-documentario">
+                <div class="card-imagem">[Episódio 6]</div>
+                <div class="card-info">
+                    <h3>Arte Moderna e Contemporânea</h3>
+                    <p>Do cubismo ao street art, as transformações da arte recente.</p>
+                    <span>Cultura e Arte</span>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>&copy; 2026 Documentário História e Cultura. Todos os direitos reservados.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
