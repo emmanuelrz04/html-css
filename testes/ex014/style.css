@@ -1,0 +1,14 @@
+@charset "UTF-8";
+
+.bloco{
+    background-color: lightgray;
+    padding: 10px;
+    border: 1px solid black;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 400px 400px;
+    grid-template-rows: 80px 40px 400px 40px;
+    gap: 5px;
+}
